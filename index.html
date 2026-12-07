@@ -3550,5 +3550,259 @@ const DATA = {"meta":{"title":"Nocturnal Codex","subtitle":"A field guide to Had
 })();
 
 </script>
+
+<!-- Laurel skull cursor (start) -->
+<style>
+  :root{--skull-accent:var(--seafoam,#7fd9c4);--skull-leaf:var(--cinder,#b4473a);--skull-coin:#e9c46a}
+</style>
+<!-- LAUREL SKULL CURSOR — implementation assets (extracted from the approved intricate mockup).
+     Insert pieces into Nocturnal Codex and Infernal Codex. Size: 40px live (user chose 40 px).
+     CSS theme mapping:
+       Nocturnal: #cursor{--skull-accent:var(--seafoam,#7fd9c4);--skull-leaf:var(--cinder,#a64b2a);--skull-coin:#e9c46a}
+       Infernal:  #cursor{--skull-accent:var(--gold-hi,#F1D794);--skull-leaf:var(--blood,#A62B2B);--skull-coin:var(--gold-hi,#F1D794)}
+     IDs are prefixed ls- to avoid collisions. -->
+
+<style>
+  .skull-svg{display:block;width:100%;height:100%;overflow:visible}
+  #cursor{
+    position:fixed;left:0;top:0;z-index:99999;
+    width:0;height:0;pointer-events:none;will-change:transform;
+    transform:translate3d(-100px,-100px,0);
+  }
+  .cursor-inner{
+    position:absolute;left:0;top:0;width:40px;height:40px;
+    transform:translate(-50%,-50%) scale(var(--cursor-scale,1)) rotate(var(--cursor-rot,0deg));
+    transition:opacity .14s ease,filter .14s ease;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.62)) drop-shadow(0 0 6px rgba(201,162,75,.10));
+  }
+  #cursor.is-hover .cursor-inner{--cursor-scale:1.05}
+  #cursor.is-down .cursor-inner{--cursor-scale:.88;--cursor-rot:-4deg}
+  #cursor.is-hidden .cursor-inner{opacity:0}
+  @media (pointer:fine){
+    html.skull-cursor,
+    html.skull-cursor body,
+    html.skull-cursor *{cursor:none!important}
+    html.skull-cursor input,
+    html.skull-cursor textarea,
+    html.skull-cursor select,
+    html.skull-cursor [contenteditable="true"]{cursor:text!important}
+  }
+  @media print{
+    #cursor{display:none!important}
+    html.skull-cursor,html.skull-cursor *{cursor:auto!important}
+  }
+  @media (prefers-reduced-motion:reduce){.cursor-inner{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ls-boneGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcf6ea"/>
+      <stop offset=".48" stop-color="#ece0c9"/>
+      <stop offset="1" stop-color="#c8b593"/>
+    </linearGradient>
+    <linearGradient id="ls-goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset=".42" stop-color="#d9a93f"/>
+      <stop offset="1" stop-color="#9a6816"/>
+    </linearGradient>
+    <radialGradient id="ls-eyeGrad" cx=".38" cy=".30" r=".74">
+      <stop offset="0" stop-color="#ffe0d4"/>
+      <stop offset=".16" stop-color="#ff8068"/>
+      <stop offset=".52" stop-color="#d81f30"/>
+      <stop offset="1" stop-color="#690612"/>
+    </radialGradient>
+    <radialGradient id="ls-socketGrad" cx=".50" cy=".40" r=".72">
+      <stop offset="0" stop-color="#2b1117"/>
+      <stop offset="1" stop-color="#0b0609"/>
+    </radialGradient>
+    <filter id="ls-eyeGlow" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="2.1" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="ls-skullClip">
+      <path d="M48 15.5C38 15.5 29.5 19.2 24 27C18.8 34.4 18.4 43.6 21.6 51.2C23.8 56.4 28 60.2 32.8 62.4L32.8 65.4C32.8 68.7 35.7 71.2 39.6 72.2L39.6 77C39.6 81.4 43.3 84.2 48 84.2C52.7 84.2 56.4 81.4 56.4 77L56.4 72.2C60.3 71.2 63.2 68.7 63.2 65.4L63.2 62.4C68 60.2 72.2 56.4 74.4 51.2C77.6 43.6 77.2 34.4 72 27C66.5 19.2 58 15.5 48 15.5Z"/>
+    </clipPath>
+    <g id="ls-leafGold">
+      <path d="M0 0C3.4-6.6 11.6-9.2 16.4-5.4C12.2.8 5.2 4.2 0 0Z" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".55" stroke-linejoin="round"/>
+      <path d="M2.1-1.1C6.2-3.4 10.3-4.6 13.6-4.4" fill="none" stroke="#6f4714" stroke-width=".42" opacity=".78"/>
+      <path d="M5.6-2.4C7.4-2.9 9.1-3.2 10.7-3.2" fill="none" stroke="#fff3c4" stroke-width=".34" opacity=".55"/>
+    </g>
+    <g id="ls-leafRed">
+      <path d="M0 0C3.4-6.6 11.6-9.2 16.4-5.4C12.2.8 5.2 4.2 0 0Z" fill="var(--skull-leaf,#b4473a)" stroke="#2a1910" stroke-width=".55" stroke-linejoin="round"/>
+      <path d="M2.1-1.1C6.2-3.4 10.3-4.6 13.6-4.4" fill="none" stroke="#5b1717" stroke-width=".42" opacity=".8"/>
+      <path d="M5.6-2.4C7.4-2.9 9.1-3.2 10.7-3.2" fill="none" stroke="#ffb4a2" stroke-width=".32" opacity=".36"/>
+    </g>
+    <g id="ls-leafAccent">
+      <path d="M0 0C3.4-6.6 11.6-9.2 16.4-5.4C12.2.8 5.2 4.2 0 0Z" fill="var(--skull-accent,#f1d794)" stroke="#2a1910" stroke-width=".55" stroke-linejoin="round"/>
+      <path d="M2.1-1.1C6.2-3.4 10.3-4.6 13.6-4.4" fill="none" stroke="#1d5a50" stroke-width=".42" opacity=".55"/>
+      <path d="M5.6-2.4C7.4-2.9 9.1-3.2 10.7-3.2" fill="none" stroke="#ffffff" stroke-width=".32" opacity=".55"/>
+    </g>
+    <symbol id="ls-laurelSkull" viewBox="0 0 96 96">
+      <g>
+        <path d="M37.4 79C27 72 19 60 17 48C17 36 25 24 36.4 17.4" fill="none" stroke="#2a1910" stroke-width="3.1" stroke-linecap="round"/>
+        <path d="M37.4 79C27 72 19 60 17 48C17 36 25 24 36.4 17.4" fill="none" stroke="url(#ls-goldGrad)" stroke-width="1.55" stroke-linecap="round"/>
+        <path d="M58.6 79C69 72 77 60 79 48C79 36 71 24 59.6 17.4" fill="none" stroke="#2a1910" stroke-width="3.1" stroke-linecap="round"/>
+        <path d="M58.6 79C69 72 77 60 79 48C79 36 71 24 59.6 17.4" fill="none" stroke="url(#ls-goldGrad)" stroke-width="1.55" stroke-linecap="round"/>
+        <path d="M37.4 79C40 82 44 84.4 46.2 85.2" fill="none" stroke="#2a1910" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M58.6 79C56 82 52 84.4 49.8 85.2" fill="none" stroke="#2a1910" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M46.2 85.4C40 88 35 91.6 32 95.4L40.6 93.4C42.6 89.4 45.2 87 48 85.6Z" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".6" stroke-linejoin="round"/>
+        <path d="M49.8 85.4C56 88 61 91.6 64 95.4L55.4 93.4C53.4 89.4 50.8 87 48 85.6Z" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".6" stroke-linejoin="round"/>
+        <path d="M44.6 87.4C42.2 89.4 40.4 91.6 39.2 93.8" fill="none" stroke="#8a2a22" stroke-width="1.15" stroke-linecap="round"/>
+        <path d="M51.4 87.4C53.8 89.4 55.6 91.6 56.8 93.8" fill="none" stroke="#8a2a22" stroke-width="1.15" stroke-linecap="round"/>
+        <circle cx="48" cy="85.8" r="2.1" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".55"/>
+        <use href="#ls-leafRed" transform="translate(37.4 79) rotate(118) scale(.58)"/>
+        <use href="#ls-leafRed" transform="translate(30.8 75.4) rotate(131) scale(.73)"/>
+        <use href="#ls-leafGold" transform="translate(25.1 70.3) rotate(145) scale(.87)"/>
+        <use href="#ls-leafGold" transform="translate(20.8 63.8) rotate(159) scale(.98)"/>
+        <use href="#ls-leafGold" transform="translate(18 56.4) rotate(173) scale(1.06)"/>
+        <use href="#ls-leafGold" transform="translate(17 48.6) rotate(188) scale(1.08)"/>
+        <use href="#ls-leafGold" transform="translate(17.8 40.7) rotate(203) scale(1.06)"/>
+        <use href="#ls-leafGold" transform="translate(20.3 33.2) rotate(217) scale(.98)"/>
+        <use href="#ls-leafGold" transform="translate(24.4 26.6) rotate(231) scale(.87)"/>
+        <use href="#ls-leafAccent" transform="translate(29.9 21.2) rotate(245) scale(.73)"/>
+        <use href="#ls-leafAccent" transform="translate(36.4 17.4) rotate(258) scale(.58)"/>
+        <use href="#ls-leafRed" transform="translate(58.6 79) rotate(62) scale(.58)"/>
+        <use href="#ls-leafRed" transform="translate(65.2 75.4) rotate(49) scale(.73)"/>
+        <use href="#ls-leafGold" transform="translate(70.9 70.3) rotate(35) scale(.87)"/>
+        <use href="#ls-leafGold" transform="translate(75.2 63.8) rotate(21) scale(.98)"/>
+        <use href="#ls-leafGold" transform="translate(78 56.4) rotate(7) scale(1.06)"/>
+        <use href="#ls-leafGold" transform="translate(79 48.6) rotate(-8) scale(1.08)"/>
+        <use href="#ls-leafGold" transform="translate(78.2 40.7) rotate(-23) scale(1.06)"/>
+        <use href="#ls-leafGold" transform="translate(75.7 33.2) rotate(-37) scale(.98)"/>
+        <use href="#ls-leafGold" transform="translate(71.6 26.6) rotate(-51) scale(.87)"/>
+        <use href="#ls-leafAccent" transform="translate(66.1 21.2) rotate(-65) scale(.73)"/>
+        <use href="#ls-leafAccent" transform="translate(59.6 17.4) rotate(-78) scale(.58)"/>
+        <g>
+          <circle cx="21.1" cy="73.9" r="1.45" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".45"/>
+          <circle cx="20.7" cy="73.5" r=".42" fill="#fff3c4" opacity=".85"/>
+          <circle cx="12" cy="48.7" r="1.45" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".45"/>
+          <circle cx="11.6" cy="48.3" r=".42" fill="#fff3c4" opacity=".85"/>
+          <circle cx="20.6" cy="23.4" r="1.45" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".45"/>
+          <circle cx="20.2" cy="23" r=".42" fill="#fff3c4" opacity=".85"/>
+          <circle cx="74.9" cy="73.9" r="1.45" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".45"/>
+          <circle cx="74.5" cy="73.5" r=".42" fill="#fff3c4" opacity=".85"/>
+          <circle cx="84" cy="48.7" r="1.45" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".45"/>
+          <circle cx="83.6" cy="48.3" r=".42" fill="#fff3c4" opacity=".85"/>
+          <circle cx="75.4" cy="23.4" r="1.45" fill="url(#ls-goldGrad)" stroke="#2a1910" stroke-width=".45"/>
+          <circle cx="75" cy="23" r=".42" fill="#fff3c4" opacity=".85"/>
+        </g>
+        <use href="#ls-leafGold" transform="translate(43.5 13.5) rotate(248) scale(.62)"/>
+        <use href="#ls-leafGold" transform="translate(52.5 13.5) rotate(292) scale(.62)"/>
+      </g>
+      <path d="M48 15.5C38 15.5 29.5 19.2 24 27C18.8 34.4 18.4 43.6 21.6 51.2C23.8 56.4 28 60.2 32.8 62.4L32.8 65.4C32.8 68.7 35.7 71.2 39.6 72.2L39.6 77C39.6 81.4 43.3 84.2 48 84.2C52.7 84.2 56.4 81.4 56.4 77L56.4 72.2C60.3 71.2 63.2 68.7 63.2 65.4L63.2 62.4C68 60.2 72.2 56.4 74.4 51.2C77.6 43.6 77.2 34.4 72 27C66.5 19.2 58 15.5 48 15.5Z" fill="url(#ls-boneGrad)" stroke="#241813" stroke-width="1.15" stroke-linejoin="round"/>
+      <g clip-path="url(#ls-skullClip)">
+        <path d="M18 52C28 62 38 65 48 65C58 65 68 62 78 52L78 92L18 92Z" fill="#6b4a32" opacity=".15"/>
+        <path d="M22 33C28 38 32 42 34 49" fill="none" stroke="#fff" stroke-width="5" opacity=".09"/>
+        <path d="M74 33C68 38 64 42 62 49" fill="none" stroke="#4b2f1e" stroke-width="5" opacity=".10"/>
+        <path d="M18 60C27 70 38 74 48 74C58 74 69 70 78 60" fill="none" stroke="#4b2f1e" stroke-width="3" opacity=".10"/>
+      </g>
+      <path d="M27 36C31 32.5 37 32 41 34" fill="none" stroke="#b79a74" stroke-width="1.1" opacity=".55"/>
+      <path d="M69 36C65 32.5 59 32 55 34" fill="none" stroke="#b79a74" stroke-width="1.1" opacity=".55"/>
+      <path d="M24 49C28 55 32 58 36 60" fill="none" stroke="#fff3e0" stroke-width=".9" opacity=".32"/>
+      <path d="M72 49C68 55 64 58 60 60" fill="none" stroke="#fff3e0" stroke-width=".9" opacity=".32"/>
+      <path d="M24 50C28 56 32 59 36 61" fill="none" stroke="#8a6b4b" stroke-width=".7" opacity=".35"/>
+      <path d="M72 50C68 56 64 59 60 61" fill="none" stroke="#8a6b4b" stroke-width=".7" opacity=".35"/>
+      <path d="M48 16C46.5 21 49 25 47.5 30" fill="none" stroke="#a88a65" stroke-width=".5" opacity=".55"/>
+      <path d="M36 21C38 25 37 29 35 32" fill="none" stroke="#a88a65" stroke-width=".5" opacity=".55"/>
+      <path d="M60 21C58 25 59 29 61 32" fill="none" stroke="#a88a65" stroke-width=".5" opacity=".55"/>
+      <path d="M29 30C30 34 29 37 31 40" fill="none" stroke="#8e7253" stroke-width=".45" opacity=".5"/>
+      <path d="M67 31C66 34 67 37 65 40" fill="none" stroke="#8e7253" stroke-width=".45" opacity=".5"/>
+      <g transform="rotate(-7 35.8 41.8)">
+        <ellipse cx="35.8" cy="41.8" rx="9.3" ry="10.2" fill="url(#ls-socketGrad)" stroke="#4a1319" stroke-width=".7"/>
+        <ellipse cx="35.8" cy="41.8" rx="6.3" ry="6.9" fill="none" stroke="#7c1a22" stroke-width=".55" opacity=".65"/>
+        <g filter="url(#ls-eyeGlow)">
+          <circle cx="35.8" cy="41.8" r="5.4" fill="url(#ls-eyeGrad)"/>
+          <circle cx="34.4" cy="40.1" r="1.5" fill="#fff" opacity=".94"/>
+          <circle cx="37.4" cy="43.4" r=".72" fill="#ffd9cf" opacity=".85"/>
+          <circle cx="36.8" cy="39.1" r=".48" fill="#ffe9e1" opacity=".7"/>
+        </g>
+        <path d="M30 37C32 34.6 35 33.9 38 34.8" fill="none" stroke="#0b0609" stroke-width="1.4" opacity=".8"/>
+      </g>
+      <g transform="rotate(7 60.2 41.8)">
+        <ellipse cx="60.2" cy="41.8" rx="9.3" ry="10.2" fill="url(#ls-socketGrad)" stroke="#4a1319" stroke-width=".7"/>
+        <ellipse cx="60.2" cy="41.8" rx="6.3" ry="6.9" fill="none" stroke="#7c1a22" stroke-width=".55" opacity=".65"/>
+        <g filter="url(#ls-eyeGlow)">
+          <circle cx="60.2" cy="41.8" r="5.4" fill="url(#ls-eyeGrad)"/>
+          <circle cx="58.8" cy="40.1" r="1.5" fill="#fff" opacity=".94"/>
+          <circle cx="61.8" cy="43.4" r=".72" fill="#ffd9cf" opacity=".85"/>
+          <circle cx="61.2" cy="39.1" r=".48" fill="#ffe9e1" opacity=".7"/>
+        </g>
+        <path d="M66 37C64 34.6 61 33.9 58 34.8" fill="none" stroke="#0b0609" stroke-width="1.4" opacity=".8"/>
+      </g>
+      <path d="M48 49C45.4 52.6 45.4 56.2 48 58.1C50.6 56.2 50.6 52.6 48 49Z" fill="#190b0f" stroke="#3a1a1c" stroke-width=".45"/>
+      <path d="M46.2 53.2C46.5 54.8 47 55.8 48 56.5" fill="none" stroke="#4a2525" stroke-width=".4" opacity=".8"/>
+      <path d="M32.8 62.4C37.4 64.6 58.6 64.6 63.2 62.4C61.8 72.2 56.2 78.4 48 78.4C39.8 78.4 34.2 72.2 32.8 62.4Z" fill="#16080c"/>
+      <g fill="#e8dcc4" stroke="#5a4330" stroke-width=".45">
+        <rect x="35.5" y="63.1" width="3.1" height="3.5" rx=".6"/>
+        <rect x="39.1" y="63.3" width="3.1" height="3.5" rx=".6"/>
+        <rect x="42.7" y="63.4" width="3.1" height="3.5" rx=".6"/>
+        <rect x="46.3" y="63.4" width="3.1" height="3.5" rx=".6"/>
+        <rect x="49.9" y="63.4" width="3.1" height="3.5" rx=".6"/>
+        <rect x="53.5" y="63.3" width="3.1" height="3.5" rx=".6"/>
+        <rect x="57.1" y="63.1" width="3.1" height="3.5" rx=".6"/>
+      </g>
+      <g fill="#d9c9ad" stroke="#5a4330" stroke-width=".45" opacity=".9">
+        <rect x="37.8" y="76.2" width="3" height="2.9" rx=".6"/>
+        <rect x="41.3" y="76.5" width="3" height="2.9" rx=".6"/>
+        <rect x="44.8" y="76.7" width="3" height="2.9" rx=".6"/>
+        <rect x="48.3" y="76.7" width="3" height="2.9" rx=".6"/>
+        <rect x="51.8" y="76.5" width="3" height="2.9" rx=".6"/>
+        <rect x="55.3" y="76.2" width="3" height="2.9" rx=".6"/>
+      </g>
+      <circle cx="48" cy="72.4" r="9.2" fill="#000" opacity=".4"/>
+      <circle cx="48" cy="71.8" r="8.5" fill="var(--skull-coin,#e9c46a)" stroke="#563510" stroke-width=".9"/>
+      <circle cx="48" cy="71.8" r="8.5" fill="url(#ls-goldGrad)" opacity=".42"/>
+      <circle cx="48" cy="71.8" r="6.8" fill="none" stroke="#7e5117" stroke-width=".45" opacity=".9"/>
+      <circle cx="48" cy="71.8" r="5.45" fill="none" stroke="#f7e3a1" stroke-width=".3" opacity=".45"/>
+      <g fill="#3b2410">
+        <ellipse cx="46.2" cy="69.4" rx="1.12" ry="1.32"/>
+        <ellipse cx="49.8" cy="69.4" rx="1.12" ry="1.32"/>
+        <path d="M48 71.2L47 72.8H49Z"/>
+        <path d="M45.7 74.2C47.2 75.2 48.8 75.2 50.3 74.2" fill="none" stroke="#3b2410" stroke-width=".7" stroke-linecap="round"/>
+      </g>
+      <path d="M41.8 66.3C44.3 63.9 51.7 63.9 54.2 66.3" fill="none" stroke="#fff3c4" stroke-width="1" opacity=".55" stroke-linecap="round"/>
+      <path d="M52.6 77.1C54.2 76.4 55.3 75.6 56.2 74.6" fill="none" stroke="#fff3c4" stroke-width=".65" opacity=".45" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<div id="cursor" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var fine = window.matchMedia && window.matchMedia("(pointer:fine)").matches;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!fine || reduce) return;
+  var cursor = document.getElementById("cursor");
+  if(!cursor) return;
+  cursor.innerHTML = '<div class="cursor-inner"><svg class="skull-svg" viewBox="0 0 96 96" aria-hidden="true"><use href="#ls-laurelSkull" width="96" height="96"/></svg></div>';
+  cursor.classList.add("is-hidden");
+  document.documentElement.classList.add("skull-cursor");
+  var mx = window.innerWidth / 2, my = window.innerHeight / 2, x = mx, y = my, seen = false;
+  function tick(){
+    x += (mx - x) * 0.22;
+    y += (my - y) * 0.22;
+    cursor.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+    window.requestAnimationFrame(tick);
+  }
+  window.requestAnimationFrame(tick);
+  window.addEventListener("pointermove", function(e){
+    mx = e.clientX; my = e.clientY;
+    if(!seen){ seen = true; cursor.classList.remove("is-hidden"); }
+    var el = e.target;
+    var input = el && el.closest ? el.closest("input,textarea,select,[contenteditable='true']") : null;
+    cursor.classList.toggle("is-hidden", !!input);
+    var hit = el && el.closest ? el.closest("a,button,[role='tab'],.row,.duo-card,.aspect-card,.keep-card") : null;
+    cursor.classList.toggle("is-hover", !!hit);
+  }, {passive:true});
+  window.addEventListener("pointerdown", function(){ cursor.classList.add("is-down"); });
+  window.addEventListener("pointerup", function(){ cursor.classList.remove("is-down"); });
+  window.addEventListener("blur", function(){ cursor.classList.remove("is-down"); });
+  document.documentElement.addEventListener("mouseleave", function(){ cursor.classList.add("is-hidden"); });
+  document.documentElement.addEventListener("mouseenter", function(){ if(seen) cursor.classList.remove("is-hidden"); });
+})();
+</script>
+
+<!-- Laurel skull cursor (end) -->
 </body>
 </html>
